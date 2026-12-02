@@ -16,6 +16,10 @@ import 'features/presence/presentation/bloc/presence_history/presence_history_bl
 import 'features/profile/data/datasource/profile_remote_datasource.dart';
 import 'features/profile/presentation/bloc/profile/profile_bloc.dart';
 import 'features/profile/presentation/bloc/submit_profile/submit_profile_bloc.dart';
+import 'features/task/data/datasource/task_remote_datasource.dart';
+import 'features/task/presentation/bloc/detail_task/detail_task_bloc.dart';
+import 'features/task/presentation/bloc/submit_task/submit_task_bloc.dart';
+import 'features/task/presentation/bloc/task/task_bloc.dart';
 
 void main() {
   runApp(const MyApp());
@@ -33,6 +37,7 @@ class MyApp extends StatelessWidget {
         RepositoryProvider(create: (context) => PresenceRemoteDatasource()),
         RepositoryProvider(create: (context) => LeavesRemoteDatasource()),
         RepositoryProvider(create: (context) => ProfileRemoteDatasource()),
+        RepositoryProvider(create: (context) => TaskRemoteDatasource()),
       ],
       child: MultiBlocProvider(
         providers: [
@@ -65,6 +70,17 @@ class MyApp extends StatelessWidget {
           BlocProvider(
             create: (context) =>
                 SubmitProfileBloc(context.read<ProfileRemoteDatasource>()),
+          ),
+          BlocProvider(
+            create: (context) => TaskBloc(context.read<TaskRemoteDatasource>()),
+          ),
+          BlocProvider(
+            create: (context) =>
+                SubmitTaskBloc(context.read<TaskRemoteDatasource>()),
+          ),
+          BlocProvider(
+            create: (context) =>
+                DetailTaskBloc(context.read<TaskRemoteDatasource>()),
           ),
         ],
         child: MaterialApp(

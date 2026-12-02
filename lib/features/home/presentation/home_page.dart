@@ -15,6 +15,7 @@ import '../../leaves/presentation/pages/leaves_page.dart';
 import '../../presence/presentation/pages/camera_page.dart';
 import '../../presence/presentation/pages/history_presence_page.dart';
 import '../../profile/presentation/bloc/profile/profile_bloc.dart';
+import '../../task/presentation/pages/task_page.dart';
 import 'bloc/home_bloc.dart';
 import 'widgets/attendance_trend_card.dart';
 import 'widgets/daily_attendance_card.dart';
@@ -37,22 +38,6 @@ class _HomePageState extends State<HomePage> {
   Future<void> _loadData() async {
     context.read<HomeBloc>().add(const HomeEvent.getDashboard());
     context.read<ProfileBloc>().add(const ProfileEvent.getProfile());
-  }
-
-  void _showFeedback(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          behavior: SnackBarBehavior.floating,
-          backgroundColor: ColorsApp.gray900,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-          duration: const Duration(seconds: 2),
-        ),
-      );
   }
 
   List<CameraDescription>? cameras;
@@ -280,8 +265,9 @@ class _HomePageState extends State<HomePage> {
                                 onLeaveRequestTap: () {
                                   context.push(const LeavesPage());
                                 },
-                                onMyTasksTap: () =>
-                                    _showFeedback('Membuka Tugas Saya'),
+                                onMyTasksTap: () {
+                                  context.push(const TaskPage());
+                                },
                                 onPresenceHistoryTap: () {
                                   context.push(const HistoryPresencePage());
                                 },
