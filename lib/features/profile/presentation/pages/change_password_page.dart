@@ -1,8 +1,12 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/component/buttons.dart';
 import '../../../../core/component/custom_textformfield.dart';
+import '../../../../core/extensions/build_context_ext.dart';
 import '../../../../core/style/color/colors_app.dart';
+import '../../../auth/data/models/request/change_password_request_model.dart';
+import '../../../auth/presentation/bloc/auth_bloc.dart';
 
 class ChangePasswordPage extends StatefulWidget {
   const ChangePasswordPage({super.key});
@@ -184,13 +188,48 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                   ),
                   const SizedBox(height: 22),
 
-                  Button.filled(
-                    label: 'Simpan Password',
-                    height: 48,
-                    borderRadius: 12,
-                    color: ColorsApp.primary,
-                    onPressed: () {
-                      if (!_formKey.currentState!.validate()) return;
+                  BlocConsumer<AuthBloc, AuthState>(
+                    listener: (context, state) {
+                      switch (state) {
+                        case ChangePasswordSuccess(:final response):
+                          context.showAlertSuccess(
+                            message:
+                                response.message ??
+                                'Password berhasil diperbarui',
+                          );
+                          context.pop();
+                          break;
+                        case ErrorAuth(:final message):
+                          context.showAlertError(message: message);
+                          break;
+                        default:
+                          break;
+                      }
+                    },
+                    builder: (context, state) {
+                      final isLoading = state is LoadingChangePassword;
+                      return Button.filled(
+                        label: 'Simpan Password',
+                        height: 48,
+                        borderRadius: 12,
+                        color: ColorsApp.primary,
+                        loading: isLoading,
+                        disabled: isLoading,
+                        onPressed: () {
+                          if (!_formKey.currentState!.validate()) return;
+
+                          final request = ChangePasswordRequestModel(
+                            passwordOld: _oldPasswordController.text,
+                            password: _passwordController.text,
+                            passwordConfirmation:
+                                _passwordConfirmationController.text,
+                          );
+
+                          context.read<AuthBloc>().add(
+                            AuthEvent.changePassword(request),
+                          );
+                        },
+                      );
                     },
                   ),
                 ],

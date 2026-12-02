@@ -45,7 +45,7 @@ class _SettingPageState extends State<SettingPage> {
                 children: [
                   _SettingMenuTile(
                     icon: Icons.person_outline_rounded,
-                    title: 'Update Profile',
+                    title: 'Update Profil',
                     subtitle: 'Nama, tanggal lahir, nomor HP, dan alamat',
                     borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(16),
@@ -57,7 +57,7 @@ class _SettingPageState extends State<SettingPage> {
                   const Divider(height: 1, color: ColorsApp.gray100),
                   _SettingMenuTile(
                     icon: Icons.school_outlined,
-                    title: 'Update Profile Academic',
+                    title: 'Update Profil Akademik',
                     subtitle: 'Universitas, fakultas, prodi, NIM, dan semester',
                     borderRadius: const BorderRadius.vertical(
                       bottom: Radius.circular(16),

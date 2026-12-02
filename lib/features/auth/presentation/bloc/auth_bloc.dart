@@ -2,8 +2,10 @@ import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../data/datasource/auth_remote_datasourec.dart';
+import '../../data/models/request/change_password_request_model.dart';
 import '../../data/models/request/login_request_model.dart';
 import '../../data/models/request/register_request_model.dart';
+import '../../data/models/response/change_password_response_model.dart';
 import '../../data/models/response/login_response_model.dart';
 import '../../data/models/response/register_response_model.dart';
 
@@ -36,6 +38,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       result.fold(
         (error) => emit(ErrorAuth(error)),
         (reset) => emit(ResetPasswordSucces(reset)),
+      );
+    });
+    on<_ChangePassword>((event, emit) async {
+      emit(LoadingChangePassword());
+      final result = await _authRemoteDatasource.changePassword(event.request);
+      result.fold(
+        (error) => emit(ErrorAuth(error)),
+        (response) => emit(ChangePasswordSuccess(response)),
       );
     });
   }

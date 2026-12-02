@@ -56,14 +56,15 @@ extension AuthEventPatterns on AuthEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _Login value)?  login,TResult Function( _Register value)?  register,TResult Function( _ResetPassword value)?  resetPassword,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Started value)?  started,TResult Function( _Login value)?  login,TResult Function( _Register value)?  register,TResult Function( _ResetPassword value)?  resetPassword,TResult Function( _ChangePassword value)?  changePassword,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started(_that);case _Login() when login != null:
 return login(_that);case _Register() when register != null:
 return register(_that);case _ResetPassword() when resetPassword != null:
-return resetPassword(_that);case _:
+return resetPassword(_that);case _ChangePassword() when changePassword != null:
+return changePassword(_that);case _:
   return orElse();
 
 }
@@ -81,14 +82,15 @@ return resetPassword(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _Login value)  login,required TResult Function( _Register value)  register,required TResult Function( _ResetPassword value)  resetPassword,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Started value)  started,required TResult Function( _Login value)  login,required TResult Function( _Register value)  register,required TResult Function( _ResetPassword value)  resetPassword,required TResult Function( _ChangePassword value)  changePassword,}){
 final _that = this;
 switch (_that) {
 case _Started():
 return started(_that);case _Login():
 return login(_that);case _Register():
 return register(_that);case _ResetPassword():
-return resetPassword(_that);case _:
+return resetPassword(_that);case _ChangePassword():
+return changePassword(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -105,14 +107,15 @@ return resetPassword(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _Login value)?  login,TResult? Function( _Register value)?  register,TResult? Function( _ResetPassword value)?  resetPassword,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Started value)?  started,TResult? Function( _Login value)?  login,TResult? Function( _Register value)?  register,TResult? Function( _ResetPassword value)?  resetPassword,TResult? Function( _ChangePassword value)?  changePassword,}){
 final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started(_that);case _Login() when login != null:
 return login(_that);case _Register() when register != null:
 return register(_that);case _ResetPassword() when resetPassword != null:
-return resetPassword(_that);case _:
+return resetPassword(_that);case _ChangePassword() when changePassword != null:
+return changePassword(_that);case _:
   return null;
 
 }
@@ -129,13 +132,14 @@ return resetPassword(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( LoginRequestModel login)?  login,TResult Function( RegisterRequestModel register)?  register,TResult Function( String email)?  resetPassword,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( LoginRequestModel login)?  login,TResult Function( RegisterRequestModel register)?  register,TResult Function( String email)?  resetPassword,TResult Function( ChangePasswordRequestModel request)?  changePassword,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _Login() when login != null:
 return login(_that.login);case _Register() when register != null:
 return register(_that.register);case _ResetPassword() when resetPassword != null:
-return resetPassword(_that.email);case _:
+return resetPassword(_that.email);case _ChangePassword() when changePassword != null:
+return changePassword(_that.request);case _:
   return orElse();
 
 }
@@ -153,13 +157,14 @@ return resetPassword(_that.email);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( LoginRequestModel login)  login,required TResult Function( RegisterRequestModel register)  register,required TResult Function( String email)  resetPassword,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( LoginRequestModel login)  login,required TResult Function( RegisterRequestModel register)  register,required TResult Function( String email)  resetPassword,required TResult Function( ChangePasswordRequestModel request)  changePassword,}) {final _that = this;
 switch (_that) {
 case _Started():
 return started();case _Login():
 return login(_that.login);case _Register():
 return register(_that.register);case _ResetPassword():
-return resetPassword(_that.email);case _:
+return resetPassword(_that.email);case _ChangePassword():
+return changePassword(_that.request);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -176,13 +181,14 @@ return resetPassword(_that.email);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( LoginRequestModel login)?  login,TResult? Function( RegisterRequestModel register)?  register,TResult? Function( String email)?  resetPassword,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( LoginRequestModel login)?  login,TResult? Function( RegisterRequestModel register)?  register,TResult? Function( String email)?  resetPassword,TResult? Function( ChangePasswordRequestModel request)?  changePassword,}) {final _that = this;
 switch (_that) {
 case _Started() when started != null:
 return started();case _Login() when login != null:
 return login(_that.login);case _Register() when register != null:
 return register(_that.register);case _ResetPassword() when resetPassword != null:
-return resetPassword(_that.email);case _:
+return resetPassword(_that.email);case _ChangePassword() when changePassword != null:
+return changePassword(_that.request);case _:
   return null;
 
 }
@@ -427,6 +433,74 @@ as String,
 }
 
 /// @nodoc
+
+
+class _ChangePassword implements AuthEvent {
+  const _ChangePassword(this.request);
+  
+
+ final  ChangePasswordRequestModel request;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$ChangePasswordCopyWith<_ChangePassword> get copyWith => __$ChangePasswordCopyWithImpl<_ChangePassword>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChangePassword&&(identical(other.request, request) || other.request == request));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,request);
+}
+
+@override
+String toString() {
+    return 'AuthEvent.changePassword(request: $request)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$ChangePasswordCopyWith<$Res> implements $AuthEventCopyWith<$Res> {
+  factory _$ChangePasswordCopyWith(_ChangePassword value, $Res Function(_ChangePassword) _then) = __$ChangePasswordCopyWithImpl;
+@useResult
+$Res call({
+ ChangePasswordRequestModel request
+});
+
+
+
+
+}
+/// @nodoc
+class __$ChangePasswordCopyWithImpl<$Res>
+    implements _$ChangePasswordCopyWith<$Res> {
+  __$ChangePasswordCopyWithImpl(this._self, this._then);
+
+  final _ChangePassword _self;
+  final $Res Function(_ChangePassword) _then;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? request = null,}) {
+  return _then(_ChangePassword(
+null == request ? _self.request : request // ignore: cast_nullable_to_non_nullable
+as ChangePasswordRequestModel,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$AuthState {
 
 
@@ -470,17 +544,19 @@ extension AuthStatePatterns on AuthState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( Initial value)?  initial,TResult Function( LoadingLogin value)?  loadingLogin,TResult Function( LoadingRegister value)?  loadingRegister,TResult Function( LoadingResetPassword value)?  loadingResetPassword,TResult Function( LoginSucces value)?  loginSucces,TResult Function( RegisterSucces value)?  registerSucces,TResult Function( ResetPasswordSucces value)?  resetPasswordSucces,TResult Function( ErrorAuth value)?  errorAuth,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( Initial value)?  initial,TResult Function( LoadingLogin value)?  loadingLogin,TResult Function( LoadingRegister value)?  loadingRegister,TResult Function( LoadingResetPassword value)?  loadingResetPassword,TResult Function( LoadingChangePassword value)?  loadingChangePassword,TResult Function( LoginSucces value)?  loginSucces,TResult Function( RegisterSucces value)?  registerSucces,TResult Function( ResetPasswordSucces value)?  resetPasswordSucces,TResult Function( ChangePasswordSuccess value)?  changePasswordSuccess,TResult Function( ErrorAuth value)?  errorAuth,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case Initial() when initial != null:
 return initial(_that);case LoadingLogin() when loadingLogin != null:
 return loadingLogin(_that);case LoadingRegister() when loadingRegister != null:
 return loadingRegister(_that);case LoadingResetPassword() when loadingResetPassword != null:
-return loadingResetPassword(_that);case LoginSucces() when loginSucces != null:
+return loadingResetPassword(_that);case LoadingChangePassword() when loadingChangePassword != null:
+return loadingChangePassword(_that);case LoginSucces() when loginSucces != null:
 return loginSucces(_that);case RegisterSucces() when registerSucces != null:
 return registerSucces(_that);case ResetPasswordSucces() when resetPasswordSucces != null:
-return resetPasswordSucces(_that);case ErrorAuth() when errorAuth != null:
+return resetPasswordSucces(_that);case ChangePasswordSuccess() when changePasswordSuccess != null:
+return changePasswordSuccess(_that);case ErrorAuth() when errorAuth != null:
 return errorAuth(_that);case _:
   return orElse();
 
@@ -499,17 +575,19 @@ return errorAuth(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( Initial value)  initial,required TResult Function( LoadingLogin value)  loadingLogin,required TResult Function( LoadingRegister value)  loadingRegister,required TResult Function( LoadingResetPassword value)  loadingResetPassword,required TResult Function( LoginSucces value)  loginSucces,required TResult Function( RegisterSucces value)  registerSucces,required TResult Function( ResetPasswordSucces value)  resetPasswordSucces,required TResult Function( ErrorAuth value)  errorAuth,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( Initial value)  initial,required TResult Function( LoadingLogin value)  loadingLogin,required TResult Function( LoadingRegister value)  loadingRegister,required TResult Function( LoadingResetPassword value)  loadingResetPassword,required TResult Function( LoadingChangePassword value)  loadingChangePassword,required TResult Function( LoginSucces value)  loginSucces,required TResult Function( RegisterSucces value)  registerSucces,required TResult Function( ResetPasswordSucces value)  resetPasswordSucces,required TResult Function( ChangePasswordSuccess value)  changePasswordSuccess,required TResult Function( ErrorAuth value)  errorAuth,}){
 final _that = this;
 switch (_that) {
 case Initial():
 return initial(_that);case LoadingLogin():
 return loadingLogin(_that);case LoadingRegister():
 return loadingRegister(_that);case LoadingResetPassword():
-return loadingResetPassword(_that);case LoginSucces():
+return loadingResetPassword(_that);case LoadingChangePassword():
+return loadingChangePassword(_that);case LoginSucces():
 return loginSucces(_that);case RegisterSucces():
 return registerSucces(_that);case ResetPasswordSucces():
-return resetPasswordSucces(_that);case ErrorAuth():
+return resetPasswordSucces(_that);case ChangePasswordSuccess():
+return changePasswordSuccess(_that);case ErrorAuth():
 return errorAuth(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -527,17 +605,19 @@ return errorAuth(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( Initial value)?  initial,TResult? Function( LoadingLogin value)?  loadingLogin,TResult? Function( LoadingRegister value)?  loadingRegister,TResult? Function( LoadingResetPassword value)?  loadingResetPassword,TResult? Function( LoginSucces value)?  loginSucces,TResult? Function( RegisterSucces value)?  registerSucces,TResult? Function( ResetPasswordSucces value)?  resetPasswordSucces,TResult? Function( ErrorAuth value)?  errorAuth,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( Initial value)?  initial,TResult? Function( LoadingLogin value)?  loadingLogin,TResult? Function( LoadingRegister value)?  loadingRegister,TResult? Function( LoadingResetPassword value)?  loadingResetPassword,TResult? Function( LoadingChangePassword value)?  loadingChangePassword,TResult? Function( LoginSucces value)?  loginSucces,TResult? Function( RegisterSucces value)?  registerSucces,TResult? Function( ResetPasswordSucces value)?  resetPasswordSucces,TResult? Function( ChangePasswordSuccess value)?  changePasswordSuccess,TResult? Function( ErrorAuth value)?  errorAuth,}){
 final _that = this;
 switch (_that) {
 case Initial() when initial != null:
 return initial(_that);case LoadingLogin() when loadingLogin != null:
 return loadingLogin(_that);case LoadingRegister() when loadingRegister != null:
 return loadingRegister(_that);case LoadingResetPassword() when loadingResetPassword != null:
-return loadingResetPassword(_that);case LoginSucces() when loginSucces != null:
+return loadingResetPassword(_that);case LoadingChangePassword() when loadingChangePassword != null:
+return loadingChangePassword(_that);case LoginSucces() when loginSucces != null:
 return loginSucces(_that);case RegisterSucces() when registerSucces != null:
 return registerSucces(_that);case ResetPasswordSucces() when resetPasswordSucces != null:
-return resetPasswordSucces(_that);case ErrorAuth() when errorAuth != null:
+return resetPasswordSucces(_that);case ChangePasswordSuccess() when changePasswordSuccess != null:
+return changePasswordSuccess(_that);case ErrorAuth() when errorAuth != null:
 return errorAuth(_that);case _:
   return null;
 
@@ -555,16 +635,18 @@ return errorAuth(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loadingLogin,TResult Function()?  loadingRegister,TResult Function()?  loadingResetPassword,TResult Function( LoginResponseModel login)?  loginSucces,TResult Function( RegisterResponseModel register)?  registerSucces,TResult Function( RegisterResponseModel reset)?  resetPasswordSucces,TResult Function( String message)?  errorAuth,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loadingLogin,TResult Function()?  loadingRegister,TResult Function()?  loadingResetPassword,TResult Function()?  loadingChangePassword,TResult Function( LoginResponseModel login)?  loginSucces,TResult Function( RegisterResponseModel register)?  registerSucces,TResult Function( RegisterResponseModel reset)?  resetPasswordSucces,TResult Function( ChangePasswordResponseModel response)?  changePasswordSuccess,TResult Function( String message)?  errorAuth,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case Initial() when initial != null:
 return initial();case LoadingLogin() when loadingLogin != null:
 return loadingLogin();case LoadingRegister() when loadingRegister != null:
 return loadingRegister();case LoadingResetPassword() when loadingResetPassword != null:
-return loadingResetPassword();case LoginSucces() when loginSucces != null:
+return loadingResetPassword();case LoadingChangePassword() when loadingChangePassword != null:
+return loadingChangePassword();case LoginSucces() when loginSucces != null:
 return loginSucces(_that.login);case RegisterSucces() when registerSucces != null:
 return registerSucces(_that.register);case ResetPasswordSucces() when resetPasswordSucces != null:
-return resetPasswordSucces(_that.reset);case ErrorAuth() when errorAuth != null:
+return resetPasswordSucces(_that.reset);case ChangePasswordSuccess() when changePasswordSuccess != null:
+return changePasswordSuccess(_that.response);case ErrorAuth() when errorAuth != null:
 return errorAuth(_that.message);case _:
   return orElse();
 
@@ -583,16 +665,18 @@ return errorAuth(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loadingLogin,required TResult Function()  loadingRegister,required TResult Function()  loadingResetPassword,required TResult Function( LoginResponseModel login)  loginSucces,required TResult Function( RegisterResponseModel register)  registerSucces,required TResult Function( RegisterResponseModel reset)  resetPasswordSucces,required TResult Function( String message)  errorAuth,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loadingLogin,required TResult Function()  loadingRegister,required TResult Function()  loadingResetPassword,required TResult Function()  loadingChangePassword,required TResult Function( LoginResponseModel login)  loginSucces,required TResult Function( RegisterResponseModel register)  registerSucces,required TResult Function( RegisterResponseModel reset)  resetPasswordSucces,required TResult Function( ChangePasswordResponseModel response)  changePasswordSuccess,required TResult Function( String message)  errorAuth,}) {final _that = this;
 switch (_that) {
 case Initial():
 return initial();case LoadingLogin():
 return loadingLogin();case LoadingRegister():
 return loadingRegister();case LoadingResetPassword():
-return loadingResetPassword();case LoginSucces():
+return loadingResetPassword();case LoadingChangePassword():
+return loadingChangePassword();case LoginSucces():
 return loginSucces(_that.login);case RegisterSucces():
 return registerSucces(_that.register);case ResetPasswordSucces():
-return resetPasswordSucces(_that.reset);case ErrorAuth():
+return resetPasswordSucces(_that.reset);case ChangePasswordSuccess():
+return changePasswordSuccess(_that.response);case ErrorAuth():
 return errorAuth(_that.message);case _:
   throw StateError('Unexpected subclass');
 
@@ -610,16 +694,18 @@ return errorAuth(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loadingLogin,TResult? Function()?  loadingRegister,TResult? Function()?  loadingResetPassword,TResult? Function( LoginResponseModel login)?  loginSucces,TResult? Function( RegisterResponseModel register)?  registerSucces,TResult? Function( RegisterResponseModel reset)?  resetPasswordSucces,TResult? Function( String message)?  errorAuth,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loadingLogin,TResult? Function()?  loadingRegister,TResult? Function()?  loadingResetPassword,TResult? Function()?  loadingChangePassword,TResult? Function( LoginResponseModel login)?  loginSucces,TResult? Function( RegisterResponseModel register)?  registerSucces,TResult? Function( RegisterResponseModel reset)?  resetPasswordSucces,TResult? Function( ChangePasswordResponseModel response)?  changePasswordSuccess,TResult? Function( String message)?  errorAuth,}) {final _that = this;
 switch (_that) {
 case Initial() when initial != null:
 return initial();case LoadingLogin() when loadingLogin != null:
 return loadingLogin();case LoadingRegister() when loadingRegister != null:
 return loadingRegister();case LoadingResetPassword() when loadingResetPassword != null:
-return loadingResetPassword();case LoginSucces() when loginSucces != null:
+return loadingResetPassword();case LoadingChangePassword() when loadingChangePassword != null:
+return loadingChangePassword();case LoginSucces() when loginSucces != null:
 return loginSucces(_that.login);case RegisterSucces() when registerSucces != null:
 return registerSucces(_that.register);case ResetPasswordSucces() when resetPasswordSucces != null:
-return resetPasswordSucces(_that.reset);case ErrorAuth() when errorAuth != null:
+return resetPasswordSucces(_that.reset);case ChangePasswordSuccess() when changePasswordSuccess != null:
+return changePasswordSuccess(_that.response);case ErrorAuth() when errorAuth != null:
 return errorAuth(_that.message);case _:
   return null;
 
@@ -748,6 +834,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
     return 'AuthState.loadingResetPassword()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class LoadingChangePassword implements AuthState {
+  const LoadingChangePassword();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is LoadingChangePassword);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'AuthState.loadingChangePassword()';
 }
 
 
@@ -954,6 +1072,74 @@ class _$ResetPasswordSuccesCopyWithImpl<$Res>
   return _then(ResetPasswordSucces(
 null == reset ? _self.reset : reset // ignore: cast_nullable_to_non_nullable
 as RegisterResponseModel,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class ChangePasswordSuccess implements AuthState {
+  const ChangePasswordSuccess(this.response);
+  
+
+ final  ChangePasswordResponseModel response;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ChangePasswordSuccessCopyWith<ChangePasswordSuccess> get copyWith => _$ChangePasswordSuccessCopyWithImpl<ChangePasswordSuccess>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ChangePasswordSuccess&&(identical(other.response, response) || other.response == response));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,response);
+}
+
+@override
+String toString() {
+    return 'AuthState.changePasswordSuccess(response: $response)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ChangePasswordSuccessCopyWith<$Res> implements $AuthStateCopyWith<$Res> {
+  factory $ChangePasswordSuccessCopyWith(ChangePasswordSuccess value, $Res Function(ChangePasswordSuccess) _then) = _$ChangePasswordSuccessCopyWithImpl;
+@useResult
+$Res call({
+ ChangePasswordResponseModel response
+});
+
+
+
+
+}
+/// @nodoc
+class _$ChangePasswordSuccessCopyWithImpl<$Res>
+    implements $ChangePasswordSuccessCopyWith<$Res> {
+  _$ChangePasswordSuccessCopyWithImpl(this._self, this._then);
+
+  final ChangePasswordSuccess _self;
+  final $Res Function(ChangePasswordSuccess) _then;
+
+/// Create a copy of AuthState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? response = null,}) {
+  return _then(ChangePasswordSuccess(
+null == response ? _self.response : response // ignore: cast_nullable_to_non_nullable
+as ChangePasswordResponseModel,
   ));
 }
 
