@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/component/buttons.dart';
-import '../../../../core/component/custom_container.dart';
 import '../../../../core/component/custom_textformfield.dart';
 import '../../../../core/extensions/build_context_ext.dart';
 import '../../../../core/style/color/colors_app.dart';
@@ -10,6 +9,7 @@ import '../../../main/main_nav.dart';
 import '../../data/datasource/auth_local_datasource.dart';
 import '../../data/models/request/login_request_model.dart';
 import '../bloc/auth_bloc.dart';
+import '../widgets/auth_background.dart';
 import 'register_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -37,14 +37,25 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
+      backgroundColor: const Color(0xFFF6F7F9),
+      body: AuthBackground(
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(20.0),
-            child: CustomContainer(
-              padding: const EdgeInsets.all(20.0),
-              color: ColorsApp.white,
-              borderRadius: 12.0,
+            child: Container(
+              padding: const EdgeInsets.all(22.0),
+              decoration: BoxDecoration(
+                color: ColorsApp.white,
+                borderRadius: BorderRadius.circular(18.0),
+                border: Border.all(color: ColorsApp.gray200),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withAlpha(14),
+                    blurRadius: 24,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
               child: Form(
                 key: _formKey,
                 child: Column(

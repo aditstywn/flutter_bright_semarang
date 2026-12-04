@@ -4,11 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/component/custom_textformfield.dart';
 
 import '../../../../core/component/buttons.dart';
-import '../../../../core/component/custom_container.dart';
 import '../../../../core/extensions/build_context_ext.dart';
 import '../../../../core/style/color/colors_app.dart';
 import '../../data/models/request/register_request_model.dart';
 import '../bloc/auth_bloc.dart';
+import '../widgets/auth_background.dart';
 
 class RegisterPage extends StatefulWidget {
   const new({super.key});
@@ -40,16 +40,27 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
+      backgroundColor: const Color(0xFFF6F7F9),
+      body: AuthBackground(
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(20.0),
             child: Form(
               key: _formKey,
-              child: CustomContainer(
-                padding: const EdgeInsets.all(20.0),
-                color: ColorsApp.white,
-                borderRadius: 12.0,
+              child: Container(
+                padding: const EdgeInsets.all(22.0),
+                decoration: BoxDecoration(
+                  color: ColorsApp.white,
+                  borderRadius: BorderRadius.circular(18.0),
+                  border: Border.all(color: ColorsApp.gray200),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withAlpha(14),
+                      blurRadius: 24,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
                 child: Column(
                   children: [
                     Image.asset(
