@@ -153,11 +153,33 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Button.filled(
-                        width: 120,
-                        label: 'Coba Lagi',
-                        onPressed: _loadData,
-                        color: ColorsApp.primary,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Flexible(
+                            child: Button.filled(
+                              width: 120,
+                              label: 'Coba Lagi',
+                              onPressed: _loadData,
+                              color: ColorsApp.primary,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Button.filled(
+                              width: 120,
+                              label: 'Logout',
+                              onPressed: () {
+                                context.pushAndRemoveUntil(
+                                  LoginPage(),
+                                  (route) => false,
+                                );
+                                AuthLocalDatasource().clearAllData();
+                              },
+                              color: ColorsApp.primary,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
